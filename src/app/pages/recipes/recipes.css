@@ -52,7 +52,7 @@
 }
 
 .search:focus-within {
-  outline: 2px solid var(--color-orange-500);
+  outline: 2px solid var(--color-green-900);
   outline-offset: 3px;
 }
 

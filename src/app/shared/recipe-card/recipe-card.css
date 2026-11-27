@@ -1,5 +1,7 @@
+/* Fill the grid cell so every card in a row matches the tallest one */
 :host {
   display: block;
+  height: 100%;
 }
 
 .card {

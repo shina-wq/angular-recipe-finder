@@ -8,7 +8,8 @@
     </p>
   </section>
 
-  <section class="container" aria-label="Recipes">
+  <section class="container" aria-labelledby="list-title">
+    <h2 id="list-title" class="visually-hidden">All recipes</h2>
     <div class="toolbar">
       <div class="toolbar__filters">
         <app-time-filter label="Max Prep Time" [options]="prepOptions" [(value)]="maxPrep" />
@@ -40,7 +41,7 @@
       </ul>
     } @else {
       <div class="empty">
-        <h2 class="empty__title">No recipes match your search</h2>
+        <h3 class="empty__title">No recipes match your search</h3>
         <p>Try a different ingredient or loosen the time filters.</p>
         @if (hasActiveFilters()) {
           <button class="btn empty__btn" type="button" (click)="clearFilters()">

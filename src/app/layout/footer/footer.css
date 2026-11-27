@@ -17,8 +17,11 @@
   gap: 1.5rem;
 }
 
+/* 4px padding gives a 30px+ tap target without moving the icons */
 .footer__social {
   display: block;
+  margin: -4px;
+  padding: 4px;
   border-radius: 4px;
   transition: opacity 0.2s;
 }

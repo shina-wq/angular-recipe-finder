@@ -113,9 +113,32 @@ h3 {
   font-weight: 800;
 }
 
+/* Keyboard focus ring: dark green for strong contrast on every background */
 :focus-visible {
-  outline: 2px solid var(--color-orange-500);
+  outline: 2px solid var(--color-green-900);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* "Skip to main content": hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0;
 }
 
 /* ---------- Utilities ---------- */

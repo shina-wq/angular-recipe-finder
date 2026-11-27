@@ -1,4 +1,11 @@
 @if (recipe(); as r) {
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+      <li><a class="breadcrumb__link" routerLink="/recipes">Recipes</a></li>
+      <li class="breadcrumb__current" aria-current="page">{{ r.title }}</li>
+    </ol>
+  </nav>
+
   <article class="recipe container">
     <img
       class="recipe__image"
