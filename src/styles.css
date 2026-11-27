@@ -86,6 +86,7 @@ input,
 button,
 select {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
 

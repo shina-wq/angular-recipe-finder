@@ -1,0 +1,98 @@
+:host {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.125rem;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-green-900);
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+
+.trigger:hover,
+.trigger.is-active {
+  border-color: var(--color-neutral-300);
+}
+
+.trigger__chevron {
+  transition: rotate 0.2s;
+}
+
+.trigger__chevron.is-open {
+  rotate: 180deg;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 5;
+  display: grid;
+  min-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: 0 12px 24px rgb(22 58 52 / 0.12);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  color: var(--color-green-900);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--color-neutral-50);
+}
+
+.option input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--color-green-900);
+  cursor: pointer;
+}
+
+.clear {
+  justify-self: start;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-green-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.clear:hover {
+  background: var(--color-neutral-50);
+}
+
+@media (min-width: 768px) {
+  :host {
+    flex: none;
+  }
+
+  .trigger {
+    width: auto;
+  }
+}

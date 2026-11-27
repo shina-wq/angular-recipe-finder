@@ -1,0 +1,38 @@
+@let r = recipe();
+
+<article class="card">
+  <img
+    class="card__image"
+    [src]="r.image.small"
+    [srcset]="r.image.small + ' 500w, ' + r.image.large + ' 1024w'"
+    sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+    alt=""
+    width="360"
+    height="300"
+    loading="lazy"
+  />
+
+  <div class="card__body">
+    <h2 class="card__title" [title]="r.title">{{ r.title }}</h2>
+    <p class="card__overview">{{ r.overview }}</p>
+
+    <ul class="card__meta">
+      <li>
+        <img src="/images/icon-servings.svg" alt="" width="20" height="20" />
+        Servings: {{ r.servings }}
+      </li>
+      <li>
+        <img src="/images/icon-prep-time.svg" alt="" width="20" height="20" />
+        Prep: {{ prepTime() }}
+      </li>
+      <li>
+        <img src="/images/icon-cook-time.svg" alt="" width="20" height="20" />
+        Cook: {{ cookTime() }}
+      </li>
+    </ul>
+  </div>
+
+  <a class="card__link" [routerLink]="['/recipes', r.slug]">
+    View Recipe<span class="visually-hidden">: {{ r.title }}</span>
+  </a>
+</article>

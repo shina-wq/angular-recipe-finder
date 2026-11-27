@@ -1,0 +1,38 @@
+<button
+  class="trigger"
+  type="button"
+  [class.is-active]="value() !== null"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="id"
+  (click)="toggle()"
+>
+  {{ triggerText() }}
+  <img
+    class="trigger__chevron"
+    [class.is-open]="open()"
+    src="/images/icon-chevron-down.svg"
+    alt=""
+    width="20"
+    height="21"
+  />
+</button>
+
+@if (open()) {
+  <fieldset class="panel" [id]="id">
+    <legend class="visually-hidden">{{ label() }}</legend>
+
+    @for (minutes of options(); track minutes) {
+      <label class="option">
+        <input
+          type="radio"
+          [name]="id"
+          [checked]="value() === minutes"
+          (change)="select(minutes)"
+        />
+        {{ minutes }} minutes
+      </label>
+    }
+
+    <button class="clear" type="button" (click)="select(null)">Clear</button>
+  </fieldset>
+}

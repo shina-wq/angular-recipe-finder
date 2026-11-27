@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 7px;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.card__body {
+  flex: 1;
+  padding: 1rem 0.5rem 0;
+}
+
+.card__title {
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__overview {
+  margin-top: 0.75rem;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  color: var(--color-green-900);
+}
+
+.card__meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.card__link {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-green-900);
+  color: var(--color-white);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.card__link:hover {
+  background: color-mix(in srgb, var(--color-green-900) 85%, white);
+}
