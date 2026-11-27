@@ -40,17 +40,8 @@
 }
 
 .card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  display: block;
   margin-top: 1rem;
-  color: var(--color-green-900);
-}
-
-.card__meta li {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
 }
 
 .card__link {

@@ -1,0 +1,52 @@
+@if (recipe(); as r) {
+  <article class="recipe container">
+    <img
+      class="recipe__image"
+      [src]="r.image.large"
+      [srcset]="r.image.small + ' 500w, ' + r.image.large + ' 1024w'"
+      sizes="(min-width: 1024px) 592px, 100vw"
+      alt=""
+      width="592"
+      height="592"
+    />
+
+    <div class="recipe__content">
+      <h1 class="recipe__title">{{ r.title }}</h1>
+      <p class="recipe__overview">{{ r.overview }}</p>
+      <app-recipe-meta class="recipe__meta" [recipe]="r" />
+
+      <section aria-labelledby="ingredients-title">
+        <h2 id="ingredients-title" class="recipe__heading">Ingredients:</h2>
+        <ul class="recipe__list">
+          @for (ingredient of r.ingredients; track $index) {
+            <li>{{ ingredient }}</li>
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="instructions-title">
+        <h2 id="instructions-title" class="recipe__heading">Instructions:</h2>
+        <ol class="recipe__list">
+          @for (step of r.instructions; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </section>
+    </div>
+  </article>
+} @else {
+  <section class="not-found container">
+    <h1 class="recipe__title">Recipe not found</h1>
+    <p>We couldn't find that recipe. It may have been moved or renamed.</p>
+    <a class="btn" routerLink="/recipes">Browse recipes</a>
+  </section>
+}
+
+<section class="more container" aria-labelledby="more-title">
+  <h2 id="more-title" class="more__title">More recipes</h2>
+  <ul class="more__grid">
+    @for (item of moreRecipes(); track item.id) {
+      <li><app-recipe-card [recipe]="item" /></li>
+    }
+  </ul>
+</section>

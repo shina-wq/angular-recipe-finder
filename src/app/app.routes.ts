@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: '', component: Home, title: 'Healthy Recipe Finder' },
   { path: 'about', component: About, title: 'About | Healthy Recipe Finder' },
   { path: 'recipes', component: Recipes, title: 'Recipes | Healthy Recipe Finder' },
-  { path: 'recipes/:slug', component: RecipeDetail, title: 'Recipe | Healthy Recipe Finder' },
+  // Title is set by the component from the recipe it shows.
+  { path: 'recipes/:slug', component: RecipeDetail },
   { path: '**', redirectTo: '' },
 ];
