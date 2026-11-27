@@ -1,0 +1,79 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+  text-align: center;
+}
+
+/* Decorative fork & knife: hidden on mobile (as in the design) */
+.cta__pattern {
+  display: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.cta__title {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.cta__text {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+.cta__btn {
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .cta {
+    padding-block: 5rem;
+  }
+
+  .cta__title {
+    font-size: 3rem;
+  }
+
+  .cta__pattern {
+    display: block;
+  }
+
+  .cta__pattern--fork {
+    left: -37px;
+    top: 184px;
+    width: 159px;
+  }
+
+  .cta__pattern--knife {
+    right: -15px;
+    top: -44px;
+    width: 160px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta {
+    padding-block: 6rem;
+  }
+
+  .cta__pattern--fork {
+    left: -68px;
+    top: 24px;
+    width: 315px;
+  }
+
+  .cta__pattern--knife {
+    right: -91px;
+    top: 30px;
+    width: 339px;
+  }
+}

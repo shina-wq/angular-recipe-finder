@@ -1,0 +1,36 @@
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+
+.footer__credit {
+  color: var(--color-green-900);
+  font-size: 1rem;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer__social {
+  display: block;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.footer__social:hover {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-block: 2.5rem;
+  }
+}

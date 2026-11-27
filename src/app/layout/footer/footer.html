@@ -1,0 +1,14 @@
+<footer class="footer container">
+  <p class="footer__credit">Made with ❤️ and 🥑</p>
+
+  <ul class="footer__socials">
+    @for (social of socials; track social.name) {
+      <li>
+        <a class="footer__social" [href]="social.url" target="_blank" rel="noopener">
+          <img [src]="'/images/' + social.icon" alt="" [width]="social.w" [height]="social.h" />
+          <span class="visually-hidden">{{ social.name }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</footer>
