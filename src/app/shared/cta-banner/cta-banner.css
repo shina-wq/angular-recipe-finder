@@ -30,7 +30,7 @@
 }
 
 .cta__btn {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   font-size: 1.25rem;
 }
 
@@ -41,6 +41,10 @@
 
   .cta__title {
     font-size: 3rem;
+  }
+
+  .cta__btn {
+    margin-top: 2.5rem;
   }
 
   .cta__pattern {

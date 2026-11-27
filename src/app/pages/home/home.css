@@ -1,0 +1,223 @@
+/* ---------- Hero ---------- */
+.hero {
+  --frame: 4px;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-top: 3.25rem;
+}
+
+.hero__title {
+  font-size: 3.25rem;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.hero__text {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+.hero__btn {
+  margin-top: 2rem;
+}
+
+.hero__media {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+/* Decorative indigo curve behind the image (1440px artwork, scaled to the viewport) */
+.hero__pattern {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  max-width: none;
+  translate: -50% 0;
+}
+
+/* White frame drawn outside the image box (takes no layout space) */
+.hero__frame {
+  display: block;
+  max-width: none;
+  margin: calc(-1 * var(--frame));
+  padding: var(--frame);
+  border-radius: calc(var(--radius-md) + var(--frame));
+  background: var(--color-white);
+}
+
+.hero__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 686 / 400;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Features ---------- */
+.features {
+  padding-top: 4rem;
+}
+
+.features__list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+.feature__title {
+  margin-top: 1.25rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.feature__text {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Built for real life ---------- */
+.real-life {
+  display: grid;
+  gap: 2rem;
+  padding-block: 4rem;
+}
+
+.real-life__text {
+  font-size: 1.25rem;
+}
+
+.real-life__text p {
+  margin-top: 1.25rem;
+}
+
+.real-life__text h2 + p {
+  margin-top: 1.25rem;
+}
+
+.real-life__text strong {
+  font-weight: 700;
+}
+
+.real-life__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --frame: 8px;
+
+    padding-top: 3.125rem;
+  }
+
+  .hero__title {
+    font-size: 4rem;
+  }
+
+  .hero__image {
+    aspect-ratio: 2;
+  }
+
+  .hero__pattern {
+    top: -37px;
+  }
+
+  /* Divider between features and "Built for real life" (not on mobile) */
+  .features {
+    padding-bottom: 5rem;
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+
+  .features,
+  .real-life {
+    padding-block: 5rem;
+  }
+
+  .features__list {
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .feature__title {
+    margin-top: 1.5rem;
+  }
+
+  .real-life__text h2 + p {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --frame: 12px;
+
+    padding-top: 5.125rem;
+  }
+
+  .hero__btn {
+    margin-top: 2.5rem;
+  }
+
+  .hero__media {
+    margin-top: 5rem;
+  }
+
+  .hero__pattern {
+    top: -160px;
+  }
+
+  .hero__intro,
+  .features {
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: 4.5rem;
+  }
+
+  .hero__text {
+    max-width: 36rem;
+    margin: 0.75rem auto 0;
+  }
+
+  .hero__image {
+    aspect-ratio: 1192 / 530;
+  }
+
+  .features__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: left;
+  }
+
+  .features {
+    padding-block: 6rem;
+  }
+
+  .real-life {
+    padding-block: 6.125rem 6rem;
+    grid-template-columns: minmax(0, 1fr) 635px;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .real-life__text {
+    max-width: 31.25rem;
+  }
+}

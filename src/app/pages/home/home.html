@@ -1,0 +1,64 @@
+<section class="hero">
+  <div class="hero__intro container">
+    <h1 class="hero__title"><span class="highlight">Healthy</span> meals, zero fuss</h1>
+    <p class="hero__text">
+      Discover eight quick, whole-food recipes that you can cook tonight—no processed junk, no
+      guesswork.
+    </p>
+    <a class="btn btn--lg hero__btn" routerLink="/recipes">Start exploring</a>
+  </div>
+
+  <div class="hero__media container">
+    <img class="hero__pattern" src="/images/pattern-squiggle-1.svg" alt="" />
+    <picture class="hero__frame">
+      <source media="(min-width: 768px)" srcset="/images/image-home-hero-large.webp" />
+      <img
+        class="hero__image"
+        src="/images/image-home-hero-small.webp"
+        alt="Woman slicing cucumbers in a bright kitchen"
+        width="1192"
+        height="530"
+      />
+    </picture>
+  </div>
+</section>
+
+<section class="features container" aria-labelledby="features-title">
+  <h2 id="features-title" class="section-title">What you’ll get</h2>
+  <ul class="features__list">
+    @for (feature of features; track feature.title) {
+      <li class="feature">
+        <span class="feature__icon">
+          <img [src]="'/images/' + feature.icon" alt="" />
+        </span>
+        <h3 class="feature__title">{{ feature.title }}</h3>
+        <p class="feature__text">{{ feature.text }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="real-life container" aria-labelledby="real-life-title">
+  <div class="real-life__text">
+    <h2 id="real-life-title" class="section-title">Built for real life</h2>
+    <p>
+      Cooking shouldn’t be complicated. These recipes come in under
+      <strong class="highlight">30 minutes</strong> of active time, fit busy schedules, and taste
+      good enough to repeat.
+    </p>
+    <p>Whether you’re new to the kitchen or just need fresh ideas, we’ve got you covered.</p>
+  </div>
+  <picture>
+    <source media="(min-width: 768px)" srcset="/images/image-home-real-life-large.webp" />
+    <img
+      class="real-life__image"
+      src="/images/image-home-real-life-small.webp"
+      alt="Hands chopping fresh greens on a wooden board"
+      width="635"
+      height="450"
+      loading="lazy"
+    />
+  </picture>
+</section>
+
+<app-cta-banner />

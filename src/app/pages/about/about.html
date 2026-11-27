@@ -1,0 +1,87 @@
+<section class="mission section container" aria-labelledby="mission-title">
+  <div class="mission__text">
+    <p class="eyebrow"><span class="highlight">Our mission</span></p>
+    <h1 id="mission-title" class="section-title">
+      Help more people cook nourishing meals, more often.
+    </h1>
+    <p>
+      Healthy Recipe Finder was created to prove that healthy eating can be convenient, affordable,
+      and genuinely delicious.
+    </p>
+    <p>
+      We showcase quick, whole-food dishes that anyone can master—no fancy equipment, no
+      ultra-processed shortcuts—just honest ingredients and straightforward steps.
+    </p>
+  </div>
+
+  <div class="mission__media">
+    <picture>
+      <source media="(min-width: 768px)" srcset="/images/image-about-our-mission-large.webp" />
+      <img
+        class="mission__image"
+        src="/images/image-about-our-mission-small.webp"
+        alt="Smiling woman chopping carrots in a home kitchen"
+        width="618"
+        height="600"
+      />
+    </picture>
+    <img class="mission__pattern" src="/images/pattern-squiggle-2.svg" alt="" />
+  </div>
+</section>
+
+<ng-template #pointList let-points>
+  <ul class="points">
+    @for (point of points; track point.title) {
+      <li class="point">
+        <h3 class="point__title">{{ point.title }}</h3>
+        <p>{{ point.text }}</p>
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<div class="divider">
+  <section class="split section container" aria-labelledby="why-title">
+    <h2 id="why-title" class="section-title">Why we exist</h2>
+    <ng-container *ngTemplateOutlet="pointList; context: { $implicit: reasons }" />
+  </section>
+</div>
+
+<div class="divider">
+  <section class="split section container" aria-labelledby="philosophy-title">
+    <h2 id="philosophy-title" class="section-title">Our food philosophy</h2>
+    <ng-container *ngTemplateOutlet="pointList; context: { $implicit: philosophy }" />
+  </section>
+</div>
+
+<div class="divider">
+  <section class="beyond section container" aria-labelledby="beyond-title">
+    <div class="beyond__text">
+      <h2 id="beyond-title" class="section-title">Beyond the plate</h2>
+      <p>
+        We believe food is a catalyst for community and well-being. By sharing approachable recipes,
+        we hope to:
+      </p>
+      <ul class="beyond__list">
+        @for (hope of hopes; track hope) {
+          <li>{{ hope }}</li>
+        }
+      </ul>
+    </div>
+    <picture>
+      <source media="(min-width: 768px)" srcset="/images/image-about-beyond-the-plate-large.webp" />
+      <img
+        class="beyond__image"
+        src="/images/image-about-beyond-the-plate-small.webp"
+        alt="A family laughing while holding up fresh vegetables in their kitchen"
+        width="744"
+        height="400"
+        loading="lazy"
+      />
+    </picture>
+  </section>
+</div>
+
+<div class="about__cta">
+  <app-cta-banner />
+</div>

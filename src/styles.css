@@ -142,6 +142,39 @@ h3 {
   background: color-mix(in srgb, var(--color-green-900) 85%, white);
 }
 
+.btn--lg {
+  padding: 0.875rem 2rem;
+  font-size: 1.25rem;
+}
+
+/* Section headings (h2 presets used on Home and About) */
+.section-title {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 3rem;
+  }
+}
+
+/* Orange marker behind the lower part of a word */
+.highlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0.65em -0.14em 0.18em -0.06em;
+  z-index: -1;
+  border-radius: 4px;
+  background: rgb(254 159 107 / 0.5);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -1,0 +1,179 @@
+/* The squiggle may overhang the container; never let it cause horizontal scroll */
+:host {
+  display: block;
+  overflow-x: clip;
+}
+
+.section {
+  padding-block: 4rem;
+}
+
+.divider {
+  border-top: 1px solid var(--color-neutral-200);
+}
+
+/* ---------- Our mission ---------- */
+.mission {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.mission__text {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.25rem;
+}
+
+.eyebrow {
+  justify-self: start;
+  color: var(--color-green-900);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.mission__text .section-title {
+  margin-bottom: 0.5rem;
+}
+
+.mission__media {
+  position: relative;
+}
+
+.mission__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.mission__pattern {
+  position: absolute;
+  right: -16px;
+  bottom: 40px;
+  width: 120px;
+}
+
+/* ---------- Why we exist / Our food philosophy ---------- */
+.split {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.points {
+  display: grid;
+  gap: 2rem;
+  font-size: 1.25rem;
+}
+
+.point {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.point::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 2rem;
+  background: url('/images/icon-bullet-point.svg') center / contain no-repeat;
+}
+
+.point__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+.point p {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Beyond the plate ---------- */
+.beyond {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.beyond__text {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.25rem;
+}
+
+.beyond__list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.beyond__list li::marker {
+  color: var(--color-orange-500);
+}
+
+.beyond__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.about__cta {
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 5rem;
+  }
+
+  .mission__pattern {
+    right: -40px;
+    width: 160px;
+  }
+
+  .points {
+    gap: 3rem;
+  }
+
+  .about__cta {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 6rem;
+  }
+
+  .mission {
+    grid-template-columns: minmax(0, 1fr) 618px;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 5.125rem;
+  }
+
+  /* Squiggle measured from the design: natural size, overhanging the image */
+  .mission__pattern {
+    right: -79px;
+    bottom: 122px;
+    width: 201px;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) 760px;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .beyond {
+    grid-template-columns: minmax(0, 1fr) 744px;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .about__cta {
+    padding-bottom: 6rem;
+  }
+}
