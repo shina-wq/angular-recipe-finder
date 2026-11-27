@@ -1,59 +1,64 @@
-# RecipeFinder
+# Healthy Recipe Finder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+A responsive recipe finder built with Angular and Signals, based on the [Recipe Finder Website](https://www.frontendmentor.io/challenges/recipe-finder-website--Ui-TZTPxN) challenge by Frontend Mentor.
 
-## Development server
+Browse eight quick, whole-food recipes, search by name or ingredient, and filter by prep and cook time.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Search recipes by name or ingredient
+- Filter by maximum prep time and maximum cook time
+- Live result count, with an empty state when nothing matches
+- Search and filters are remembered between visits
+- Recipe pages with ingredients, instructions, and more recipes to explore
+- Breadcrumb navigation, with scroll position restored when going back
+- Responsive layouts for mobile, tablet, and desktop
+- Keyboard accessible, with visible focus states
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+- [Angular 22](https://angular.dev) with standalone components and zoneless change detection
+- Angular Signals: `signal()`, `computed()`, `effect()`
+- Angular Router
+- TypeScript
+- CSS with custom properties
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting started
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requires [Node.js](https://nodejs.org) (current LTS) and npm.
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open [http://localhost:4200](http://localhost:4200).
 
-## Running unit tests
+## Scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Command         | Description                                      |
+| --------------- | ------------------------------------------------ |
+| `npm start`     | Start the development server                     |
+| `npm run build` | Build for production into `dist/recipe-finder/`  |
+| `npm run watch` | Rebuild in development mode on every file change |
 
-```bash
-ng test
+## Project structure
+
+```
+src/
+├── app/
+│   ├── data/          # Recipe data and types
+│   ├── layout/        # Header and footer
+│   ├── pages/         # Home, About, Recipes, Recipe detail
+│   └── shared/        # Recipe card, recipe meta, CTA banner
+├── index.html
+└── styles.css         # Design tokens, fonts, and global styles
+public/
+├── fonts/
+└── images/
 ```
 
-## Running end-to-end tests
+## Credits
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Design and assets: [Frontend Mentor](https://www.frontendmentor.io)
+- Fonts: [Nunito](https://fonts.google.com/specimen/Nunito) and [Nunito Sans](https://fonts.google.com/specimen/Nunito+Sans), licensed under the SIL Open Font License
