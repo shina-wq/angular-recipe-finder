@@ -11,7 +11,7 @@ interface SavedFilters {
 
 const STORAGE_KEY = 'recipe-finder:filters';
 
-/** Reads persisted filters; falls back to defaults if storage is unavailable or corrupt. */
+// Load saved filters from localStorage, or return defaults if none are saved.
 function loadFilters(): SavedFilters {
   const defaults: SavedFilters = { search: '', maxPrep: null, maxCook: null };
   try {
@@ -31,14 +31,12 @@ export class Recipes {
   readonly prepOptions = [0, 5, 10];
   readonly cookOptions = [0, 5, 10, 15, 20];
 
-  // ---- Writable state: signal() ----
   private readonly saved = loadFilters();
   readonly recipes = signal<readonly Recipe[]>(RECIPES);
   readonly search = signal(this.saved.search);
   readonly maxPrep = signal(this.saved.maxPrep);
   readonly maxCook = signal(this.saved.maxCook);
 
-  // ---- Derived state: computed() ----
   private readonly query = computed(() => this.search().trim().toLowerCase());
 
   readonly filteredRecipes = computed(() => {
@@ -62,19 +60,8 @@ export class Recipes {
     () => this.query() !== '' || this.maxPrep() !== null || this.maxCook() !== null,
   );
 
-  // ---- Side effects: effect() ----
   constructor() {
-    // Log every change to the search/filter state and its result.
-    effect(() => {
-      console.log('[Recipes] filters changed', {
-        search: this.search(),
-        maxPrep: this.maxPrep(),
-        maxCook: this.maxCook(),
-        results: this.resultCount(),
-      });
-    });
-
-    // Persist search/filter state so it survives a reload.
+    // Save filters to localStorage whenever they change
     effect(() => {
       const filters: SavedFilters = {
         search: this.search(),
