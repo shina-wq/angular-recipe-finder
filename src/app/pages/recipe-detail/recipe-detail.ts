@@ -12,12 +12,12 @@ import { RecipeMeta } from '../../shared/recipe-meta/recipe-meta';
   styleUrl: './recipe-detail.css',
 })
 export class RecipeDetail {
-  /** Bound from the `:slug` route param (withComponentInputBinding). */
+  // The slug of the recipe to display.
   readonly slug = input.required<string>();
 
   readonly recipe = computed(() => RECIPES.find((recipe) => recipe.slug === this.slug()));
 
-  /** The next three recipes after the current one (wrapping around). */
+  // The next three recipes after the current one (wrapping around).
   readonly moreRecipes = computed(() => {
     const index = RECIPES.findIndex((recipe) => recipe.slug === this.slug());
     return [1, 2, 3].map((offset) => RECIPES[(index + offset + RECIPES.length) % RECIPES.length]);
